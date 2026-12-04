@@ -21,6 +21,13 @@ async function req(path, opts = {}) {
   return { status: res.status, json };
 }
 
+test('root serves Finora HTML UI', async () => {
+  const res = await app.request('/');
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.ok(html.includes('<title>Finora'));
+});
+
 test('health endpoint returns ok', async () => {
   const r = await req('/api/health');
   assert.equal(r.status, 200);

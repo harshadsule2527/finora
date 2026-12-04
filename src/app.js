@@ -1,10 +1,27 @@
 import { Hono } from 'hono';
 import { randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ensureSchema, getDb, rowToTx } from './db.js';
 import { hashPassword, verifyPassword, signToken, verifyToken, normalizeUsername } from './auth.js';
 import { aiParseEntry, aiAnswerQuestion, isAiConfigured } from './ai.js';
 
 export const app = new Hono();
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+let cachedHtml = null;
+function getIndexHtml() {
+  if (!cachedHtml) {
+    const p1 = join(__dirname, 'ui.html');
+    const p2 = join(process.cwd(), 'src', 'ui.html');
+    cachedHtml = readFileSync(existsSync(p1) ? p1 : p2, 'utf8');
+  }
+  return cachedHtml;
+}
+
+app.get('/', (c) => c.html(getIndexHtml()));
+app.get('/favicon.ico', (c) => c.body(null, 204));
 
 app.use('/api/*', async (c, next) => {
   await ensureSchema();

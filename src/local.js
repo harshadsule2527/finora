@@ -1,5 +1,4 @@
 import { serve } from '@hono/node-server';
-import { serveStatic } from '@hono/node-server/serve-static';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { networkInterfaces } from 'node:os';
@@ -16,12 +15,6 @@ if (existsSync(envPath)) {
     if (!process.env[m[1]]) process.env[m[1]] = val;
   }
 }
-
-app.use('/*', serveStatic({ root: './public' }));
-app.get('/', (c) => {
-  const html = readFileSync(resolve(process.cwd(), 'public', 'index.html'), 'utf8');
-  return c.html(html);
-});
 
 const port = Number(process.env.PORT || 3000);
 serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, () => {
