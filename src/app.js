@@ -512,3 +512,5 @@ app.get('/api/ai/history', requireAuth, async (c) => {
   });
   return c.json({ messages: [...res.rows].reverse() });
 });
+
+export default app;

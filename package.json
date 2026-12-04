@@ -3,14 +3,14 @@
   "version": "2.0.0",
   "description": "Finora — Local-First Multi-User Intelligent Money Ledger with Fast Cloud Sync & AI-Ready Backend",
   "type": "module",
-  "main": "src/server.js",
+  "main": "src/app.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
+    "start": "node src/local.js",
+    "dev": "node --watch src/local.js",
     "test": "node --test tests/api.test.js"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "20.x"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

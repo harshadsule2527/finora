@@ -2,7 +2,7 @@
 
 ## Architecture Built for Speed & Future AI
 - **Frontend (`public/index.html`)**: Optimistic local-first UI. Every edit renders in **0ms** from local cache and batches changes in the background via delta sync (`/api/sync/push` & `/api/sync/pull?since=...`).
-- **Backend (`src/app.js`, `src/server.js`, `api/index.js`)**: Ultra-lightweight **Hono** API (~14 KB) that runs identically on your local machine and on **Vercel Serverless Functions**.
+- **Backend (`src/app.js`, `src/local.js`)**: Ultra-lightweight **Hono** API (~14 KB) using Vercel's zero-config Hono integration (`export default app` in `src/app.js`) and `src/local.js` for local dev/LAN hosting.
 - **Database (`src/db.js`)**: Uses **libSQL / SQLite** (`@libsql/client`):
   - **Locally**: Automatically creates `./data/finora.db` with zero setup.
   - **Production**: Connects to **Turso** (free cloud SQLite/libSQL with edge speed and native vector support for future AI RAG).
