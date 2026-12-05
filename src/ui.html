@@ -2444,8 +2444,8 @@
                 <button class="btn primary" type="submit" style="width:100%;justify-content:center;min-height:42px">Create Account &amp; Start →</button>
             </form>
 
-            <p class="footer-note" style="text-align:center;margin-top:16px">
-                Each user gets an isolated ledger, budgets, accounts &amp; settings stored privately on this device.
+            <p class="footer-note" id="authCloudNote" style="text-align:center;margin-top:16px">
+                Checking cloud sync status…
             </p>
         </div>
     </main>
@@ -3223,14 +3223,28 @@
             }
             return data;
         }
+        let cloudStatusMsg = '';
         async function detectCloudBackend() {
-            if (!cloudEnabled) return false;
+            if (!cloudEnabled) {
+                cloudStatusMsg = 'Offline / file mode — accounts saved only in this browser.';
+                return false;
+            }
             try {
                 const res = await fetch('/api/health', { cache: 'no-store' });
-                cloudEnabled = res.ok;
+                const data = await res.json().catch(() => null);
+                cloudEnabled = Boolean(res.ok && data && data.ok === true);
+                if (cloudEnabled) {
+                    cloudStatusMsg = '☁ Cloud Sync Active — login works across all your devices.';
+                } else {
+                    cloudStatusMsg = data?.error
+                        ? `⚠ Cloud DB error (${data.error}) — running in local-only mode.`
+                        : '⚠ Cloud backend unavailable — running in local-only mode.';
+                }
             } catch {
                 cloudEnabled = false;
+                cloudStatusMsg = '⚠ Cloud backend unreachable — running in local-only mode.';
             }
+            if ($('authCloudNote')) $('authCloudNote').textContent = cloudStatusMsg;
             return cloudEnabled;
         }
         function queueCloudChanges(opts = {}) {
@@ -6132,6 +6146,7 @@
             }
 
             renderAvatarPicker('regAvatarPicker', selectedRegAvatar, av => { selectedRegAvatar = av; });
+            if ($('authCloudNote') && cloudStatusMsg) $('authCloudNote').textContent = cloudStatusMsg;
             if (!users.length) setAuthTab('signup');
             else setAuthTab('signin');
         }

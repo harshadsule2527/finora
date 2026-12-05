@@ -12,14 +12,30 @@ let _schemaReady = false;
  */
 export function getDb() {
   if (_client) return _client;
-  const url = process.env.TURSO_DATABASE_URL || `file:${resolve(process.cwd(), 'data', 'finora.db')}`;
+  let url = (
+    process.env.TURSO_DATABASE_URL ||
+    process.env.STORAGE_TURSO_DATABASE_URL ||
+    process.env.LIBSQL_URL ||
+    ''
+  ).trim();
+  if (!url) {
+    if (process.env.VERCEL) {
+      throw new Error('Turso URL not configured (expected TURSO_DATABASE_URL or STORAGE_TURSO_DATABASE_URL).');
+    }
+    url = `file:${resolve(process.cwd(), 'data', 'finora.db')}`;
+  }
   if (url.startsWith('file:')) {
     const filePath = url.slice(5);
     mkdirSync(dirname(filePath), { recursive: true });
   }
   _client = createClient({
     url,
-    authToken: process.env.TURSO_AUTH_TOKEN || undefined
+    authToken: (
+      process.env.TURSO_AUTH_TOKEN ||
+      process.env.STORAGE_TURSO_AUTH_TOKEN ||
+      process.env.LIBSQL_AUTH_TOKEN ||
+      ''
+    ).trim() || undefined
   });
   return _client;
 }

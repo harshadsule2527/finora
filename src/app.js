@@ -99,15 +99,40 @@ async function requireAuth(c, next) {
   await next();
 }
 
+app.onError((err, c) => {
+  console.error('[Finora API Error]', err);
+  if (c.req.path.startsWith('/api/')) {
+    return c.json({ ok: false, error: err?.message || 'Internal server error' }, 500);
+  }
+  return c.text('Internal Server Error', 500);
+});
+
 app.get('/api/health', async (c) => {
-  const db = getDb();
-  await db.execute('SELECT 1');
-  return c.json({
-    ok: true,
-    db: 'connected',
-    aiConfigured: isAiConfigured(),
-    time: new Date().toISOString()
-  });
+  const tursoConfigured = Boolean(
+    process.env.TURSO_DATABASE_URL ||
+    process.env.STORAGE_TURSO_DATABASE_URL ||
+    process.env.LIBSQL_URL
+  );
+  try {
+    const db = getDb();
+    await db.execute('SELECT 1');
+    return c.json({
+      ok: true,
+      db: 'connected',
+      tursoConfigured,
+      jwtConfigured: Boolean(process.env.JWT_SECRET),
+      aiConfigured: isAiConfigured(),
+      time: new Date().toISOString()
+    });
+  } catch (err) {
+    return c.json({
+      ok: false,
+      db: 'error',
+      tursoConfigured,
+      jwtConfigured: Boolean(process.env.JWT_SECRET),
+      error: err?.message || 'Database connection failed'
+    }, 500);
+  }
 });
 
 /* ---------- Authentication ---------- */
