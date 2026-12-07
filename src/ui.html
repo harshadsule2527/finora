@@ -135,6 +135,7 @@
             top: -190px;
             left: -120px;
             background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+            animation: auraFloatA 18s ease-in-out infinite alternate;
         }
 
         .aura::after {
@@ -143,6 +144,17 @@
             top: -120px;
             right: -140px;
             background: radial-gradient(circle, rgba(52, 211, 153, .16), transparent 70%);
+            animation: auraFloatB 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes auraFloatA {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(38px, 24px, 0) scale(1.06); }
+        }
+
+        @keyframes auraFloatB {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(-34px, 28px, 0) scale(1.05); }
         }
 
         html[data-theme="light"] .aura::before {
@@ -608,12 +620,29 @@
             position: relative;
             overflow: hidden;
             background: var(--surface);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 18px 20px;
-            box-shadow: var(--card-shadow);
-            transition: border-color .22s, transform .22s;
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, .07);
+            transition: border-color .22s, transform .22s, box-shadow .22s;
+        }
+
+        .bento::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 1px;
+            pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .22), transparent);
+            opacity: .65;
+        }
+
+        html[data-theme="light"] .bento::after {
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, .2), transparent);
         }
 
         .bento::before {
@@ -633,6 +662,24 @@
         .bento:hover::before {
             opacity: 1
         }
+
+        @keyframes bentoReveal {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .stats .bento {
+            animation: bentoReveal .45s cubic-bezier(.22, 1, .36, 1) both;
+        }
+        .stats .bento:nth-child(2) { animation-delay: .05s; }
+        .stats .bento:nth-child(3) { animation-delay: .10s; }
+        .stats .bento:nth-child(4) { animation-delay: .15s; }
 
         .stat {
             display: flex;
@@ -1163,6 +1210,29 @@
             background: var(--bg-elev);
             border: 1px solid var(--border-strong);
             font-size: 16px;
+            transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .tx-icon.is-income {
+            background: rgba(52, 211, 153, .12);
+            border-color: rgba(52, 211, 153, .30);
+            color: var(--green);
+        }
+
+        .tx-icon.is-expense {
+            background: rgba(248, 113, 113, .11);
+            border-color: rgba(248, 113, 113, .28);
+            color: var(--red);
+        }
+
+        .tx-icon.is-transfer {
+            background: rgba(129, 140, 248, .13);
+            border-color: rgba(129, 140, 248, .32);
+            color: var(--accent);
+        }
+
+        .tx:hover .tx-icon {
+            transform: scale(1.06);
         }
 
         .tx-name {
@@ -1458,21 +1528,49 @@
             color: var(--accent)
         }
 
-        /* Accounts & Net Worth Strip */
+        /* 3D Holographic Wealth & Accounts Hero */
+        .hero-wealth-scene {
+            perspective: 960px;
+            margin-bottom: 22px;
+        }
+
         .acct-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
             flex-wrap: wrap;
-            padding: 12px 18px;
-            margin-bottom: 22px;
+            padding: 16px 20px;
+            margin-bottom: 0;
+            background:
+                radial-gradient(640px circle at 12% -20%, rgba(129, 140, 248, .18), transparent 62%),
+                radial-gradient(460px circle at 92% 120%, rgba(52, 211, 153, .10), transparent 60%),
+                var(--surface);
+            border: 1px solid rgba(129, 140, 248, .24);
+            box-shadow:
+                0 18px 42px -18px rgba(15, 23, 42, .65),
+                0 0 0 1px rgba(255, 255, 255, .03),
+                inset 0 1px 0 rgba(255, 255, 255, .14);
+            transform-style: preserve-3d;
+            transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .22s, box-shadow .22s;
+            will-change: transform;
+        }
+
+        html[data-theme="light"] .acct-bar {
+            background:
+                radial-gradient(640px circle at 12% -20%, rgba(99, 102, 241, .14), transparent 62%),
+                radial-gradient(460px circle at 92% 120%, rgba(16, 185, 129, .09), transparent 60%),
+                var(--surface);
+            border-color: rgba(99, 102, 241, .22);
+            box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, .85);
         }
 
         .acct-nw {
             display: flex;
             align-items: baseline;
-            gap: 10px
+            flex-wrap: wrap;
+            gap: 10px;
+            transform: translateZ(14px);
         }
 
         .acct-nw span {
@@ -1484,8 +1582,38 @@
         }
 
         .acct-nw strong {
-            font: 700 20px/1 "Plus Jakarta Sans", sans-serif;
-            letter-spacing: -.5px
+            font: 700 24px/1 "Plus Jakarta Sans", sans-serif;
+            letter-spacing: -.7px
+        }
+
+        .hero-nw-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: -.1px;
+            background: rgba(129, 140, 248, .14);
+            border: 1px solid rgba(129, 140, 248, .28);
+            color: var(--accent);
+        }
+
+        .hero-nw-chip.good {
+            background: rgba(52, 211, 153, .13);
+            border-color: rgba(52, 211, 153, .30);
+            color: var(--green);
+        }
+
+        .hero-nw-chip.bad {
+            background: rgba(248, 113, 113, .13);
+            border-color: rgba(248, 113, 113, .30);
+            color: var(--red);
+        }
+
+        .hero-nw-chip:empty {
+            display: none;
         }
 
         .acct-pills {
@@ -1493,7 +1621,8 @@
             gap: 7px;
             flex-wrap: wrap;
             align-items: center;
-            flex: 1
+            flex: 1;
+            transform: translateZ(10px);
         }
 
         .acct-pill {
@@ -1772,14 +1901,18 @@
         }
 
         .auth-card {
+            position: relative;
+            overflow: hidden;
             width: min(440px, 100%);
-            background: var(--surface);
+            background:
+                radial-gradient(420px circle at 50% -10%, rgba(129, 140, 248, .15), transparent 65%),
+                var(--surface);
             backdrop-filter: blur(24px) saturate(165%);
             -webkit-backdrop-filter: blur(24px) saturate(165%);
             border: 1px solid var(--border-strong);
             border-radius: 22px;
             padding: 26px 24px;
-            box-shadow: var(--glass-shadow);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, .12);
             animation: modalPop .24s cubic-bezier(.22, 1, .36, 1);
         }
 
@@ -2030,20 +2163,21 @@
 
             .mobile-dock {
                 position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
+                bottom: calc(10px + env(safe-area-inset-bottom));
+                left: 12px;
+                right: 12px;
                 z-index: 50;
                 display: grid;
                 grid-template-columns: repeat(5, 1fr);
                 gap: 4px;
                 align-items: center;
-                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-                background: var(--surface);
-                backdrop-filter: blur(22px) saturate(165%);
-                -webkit-backdrop-filter: blur(22px) saturate(165%);
-                border-top: 1px solid var(--border-strong);
-                box-shadow: 0 -10px 30px rgba(0, 0, 0, .35);
+                padding: 6px 8px;
+                border-radius: 20px;
+                background: var(--surface-solid);
+                backdrop-filter: blur(24px) saturate(175%);
+                -webkit-backdrop-filter: blur(24px) saturate(175%);
+                border: 1px solid var(--border-strong);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .10);
             }
 
             .dock-btn {
@@ -2281,10 +2415,25 @@
 
             .modalbox,
             .modalbox.wide {
+                position: relative;
                 width: 100%;
                 max-height: 90dvh;
-                border-radius: 22px 22px 0 0;
-                padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+                border-radius: 24px 24px 0 0;
+                padding: 24px 16px calc(20px + env(safe-area-inset-bottom));
+            }
+
+            .modalbox::before,
+            .modalbox.wide::before {
+                content: "";
+                position: absolute;
+                top: 9px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 40px;
+                height: 4px;
+                border-radius: 99px;
+                background: var(--border-strong);
+                opacity: .8;
             }
 
             .rule-row {
@@ -2308,6 +2457,22 @@
 
             .acct-list-row {
                 grid-template-columns: 48px minmax(0, 1fr) 92px auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aura::before,
+            .aura::after,
+            .stats .bento,
+            .auth-card,
+            .modalbox {
+                animation: none !important;
+            }
+            .acct-bar,
+            .bento,
+            .tx-icon {
+                transition: none !important;
+                transform: none !important;
             }
         }
 
@@ -2555,15 +2720,18 @@
             </div>
         </div>
 
-        <!-- Accounts & Net Worth Strip -->
-        <section class="bento acct-bar" id="accountsBar" aria-label="Accounts and net worth">
-            <div class="acct-nw">
-                <span>Net Worth</span>
-                <strong class="num" id="netWorthVal">₹0</strong>
-            </div>
-            <div class="acct-pills" id="acctPills"></div>
-            <button class="btn sm" id="accountsEdit">⚙ Accounts</button>
-        </section>
+        <!-- 3D Holographic Wealth & Accounts Hero -->
+        <div class="hero-wealth-scene" id="heroWealthScene">
+            <section class="bento acct-bar" id="accountsBar" aria-label="Accounts and net worth">
+                <div class="acct-nw">
+                    <span>Net Worth</span>
+                    <strong class="num" id="netWorthVal">₹0</strong>
+                    <span class="hero-nw-chip" id="heroNetDelta"></span>
+                </div>
+                <div class="acct-pills" id="acctPills"></div>
+                <button class="btn sm" id="accountsEdit">⚙ Accounts</button>
+            </section>
+        </div>
 
         <div class="layout">
             <main class="main">
@@ -4297,6 +4465,18 @@
             const labelDate = new Date(ym + '-01T12:00:00').toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
             $('periodText').textContent = `${labelDate} · ${monthRecords(ym).length} entries recorded`;
             $('scopeBadge').textContent = settings.scope === 'all' ? '· ALL-TIME LEDGER' : '';
+
+            const heroChip = $('heroNetDelta');
+            if (heroChip) {
+                if (cur.inc > 0 || cur.exp > 0) {
+                    const sign = cur.net >= 0 ? '+' : '−';
+                    heroChip.textContent = `${sign}${money(Math.abs(cur.net), true)} this mo`;
+                    heroChip.className = `hero-nw-chip ${cur.net >= 0 ? 'good' : 'bad'}`;
+                } else {
+                    heroChip.textContent = '';
+                    heroChip.className = 'hero-nw-chip';
+                }
+            }
         }
 
         function renderBudget() {
@@ -4801,7 +4981,7 @@
         <div class="tx-wrap" data-id="${esc(r.id)}">
           <div class="tx">
             <input type="checkbox" class="tx-check" data-check="${esc(r.id)}" ${checked} aria-label="Select transaction">
-            <div class="tx-icon">${r.type === 'transfer' ? '⇄' : hasSplits ? '⊕' : categoryIcon(r.category, r.type)}</div>
+            <div class="tx-icon is-${esc(r.type)}">${r.type === 'transfer' ? '⇄' : hasSplits ? '⊕' : categoryIcon(r.category, r.type)}</div>
             <div style="min-width:0">
               <div class="tx-name">
                 <span class="tx-name-text" title="${esc(r.description)}">${esc(r.description)}</span>
@@ -6629,6 +6809,22 @@
                 }
             };
         });
+
+        /* Interactive 3D tilt on Wealth Hero card (desktop fine pointer, respects reduced-motion) */
+        if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const heroCard = $('accountsBar');
+            if (heroCard) {
+                heroCard.addEventListener('pointermove', e => {
+                    const rect = heroCard.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    heroCard.style.transform = `rotateX(${(-py * 3.5).toFixed(2)}deg) rotateY(${(px * 4.5).toFixed(2)}deg)`;
+                });
+                heroCard.addEventListener('pointerleave', () => {
+                    heroCard.style.transform = '';
+                });
+            }
+        }
 
         /* ---------- Boot ---------- */
         async function boot() {
