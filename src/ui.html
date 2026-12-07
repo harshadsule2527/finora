@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#07090e" id="metaThemeColor">
+    <meta name="theme-color" content="#f8fafc" id="metaThemeColor">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -48,31 +48,118 @@
         }
 
         html[data-theme="light"] {
-            --bg: #f4f6fb;
+            --bg: #f8fafc;
             --bg-elev: #ffffff;
-            --surface: rgba(255, 255, 255, .88);
+            --surface: #ffffff;
             --surface-solid: #ffffff;
-            --surface-alt: rgba(15, 23, 42, .04);
-            --surface-hover: rgba(15, 23, 42, .065);
+            --surface-alt: #f1f5f9;
+            --surface-hover: #e8eef7;
             --ink: #0f172a;
             --muted: #64748b;
-            --border: rgba(15, 23, 42, .08);
-            --border-strong: rgba(15, 23, 42, .15);
-            --accent: #4f46e5;
-            --accent-2: #9333ea;
-            --accent-glow: rgba(79, 70, 229, .22);
-            --accent-soft: rgba(79, 70, 229, .10);
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --accent: #1d4ed8;
+            --accent-2: #2563eb;
+            --accent-glow: rgba(37, 99, 235, .24);
+            --accent-soft: #eff6ff;
             --green: #059669;
             --green-soft: rgba(5, 150, 105, .10);
-            --red: #e11d48;
-            --red-soft: rgba(225, 29, 72, .10);
+            --red: #dc2626;
+            --red-soft: rgba(220, 38, 38, .10);
             --amber: #d97706;
             --amber-soft: rgba(217, 119, 6, .11);
             --blue: #0284c7;
-            --spotlight: rgba(79, 70, 229, .07);
-            --card-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 32px -12px rgba(15, 23, 42, .09);
-            --glass-shadow: 0 24px 48px -12px rgba(15, 23, 42, .18);
-            --ring-track: rgba(15, 23, 42, .07);
+            --spotlight: rgba(37, 99, 235, .05);
+            --card-shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 10px 26px -14px rgba(15, 23, 42, .08);
+            --glass-shadow: 0 24px 48px -12px rgba(15, 23, 42, .16);
+            --ring-track: rgba(15, 23, 42, .08);
+            color-scheme: light;
+        }
+
+        html[data-theme="glass"] {
+            --bg: #0b1026;
+            --bg-elev: rgba(255, 255, 255, .14);
+            --surface: rgba(255, 255, 255, .09);
+            --surface-solid: rgba(15, 23, 48, .88);
+            --surface-alt: rgba(255, 255, 255, .08);
+            --surface-hover: rgba(255, 255, 255, .15);
+            --ink: #f8fafc;
+            --muted: #cbd5e1;
+            --border: rgba(255, 255, 255, .20);
+            --border-strong: rgba(255, 255, 255, .32);
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --accent-glow: rgba(56, 189, 248, .35);
+            --accent-soft: rgba(56, 189, 248, .16);
+            --green: #34d399;
+            --green-soft: rgba(52, 211, 153, .16);
+            --red: #fb7185;
+            --red-soft: rgba(251, 113, 133, .16);
+            --amber: #fbbf24;
+            --amber-soft: rgba(251, 191, 36, .18);
+            --blue: #38bdf8;
+            --spotlight: rgba(255, 255, 255, .14);
+            --card-shadow: 0 18px 40px -14px rgba(2, 6, 23, .60), inset 0 1px 0 rgba(255, 255, 255, .28);
+            --glass-shadow: 0 24px 54px -12px rgba(2, 6, 23, .72), inset 0 1px 0 rgba(255, 255, 255, .30);
+            --ring-track: rgba(255, 255, 255, .14);
+            color-scheme: dark;
+        }
+
+        html[data-theme="neumorph"] {
+            --bg: #e6ebf2;
+            --bg-elev: #e6ebf2;
+            --surface: #e6ebf2;
+            --surface-solid: #e6ebf2;
+            --surface-alt: #e6ebf2;
+            --surface-hover: #dee5ee;
+            --ink: #1e293b;
+            --muted: #64748b;
+            --border: rgba(255, 255, 255, .35);
+            --border-strong: rgba(255, 255, 255, .55);
+            --accent: #2563eb;
+            --accent-2: #4f46e5;
+            --accent-glow: rgba(37, 99, 235, .24);
+            --accent-soft: rgba(37, 99, 235, .10);
+            --green: #059669;
+            --green-soft: rgba(5, 150, 105, .12);
+            --red: #e11d48;
+            --red-soft: rgba(225, 29, 72, .12);
+            --amber: #d97706;
+            --amber-soft: rgba(217, 119, 6, .13);
+            --blue: #0284c7;
+            --spotlight: rgba(255, 255, 255, .28);
+            --card-shadow: 8px 8px 16px #c5ccd6, -8px -8px 16px #ffffff;
+            --glass-shadow: 12px 12px 24px #c1c8d3, -12px -12px 24px #ffffff;
+            --ring-track: rgba(15, 23, 42, .08);
+            color-scheme: light;
+        }
+
+        html[data-theme="clay"] {
+            --bg: #edf0fb;
+            --bg-elev: #ffffff;
+            --surface: #ffffff;
+            --surface-solid: #ffffff;
+            --surface-alt: #f4f6ff;
+            --surface-hover: #eaeeff;
+            --ink: #1e1b4b;
+            --muted: #6366a1;
+            --border: rgba(99, 102, 241, .10);
+            --border-strong: rgba(99, 102, 241, .18);
+            --accent: #4f46e5;
+            --accent-2: #7c3aed;
+            --accent-glow: rgba(79, 70, 229, .32);
+            --accent-soft: rgba(79, 70, 229, .12);
+            --green: #10b981;
+            --green-soft: rgba(16, 185, 129, .14);
+            --red: #f43f5e;
+            --red-soft: rgba(244, 63, 94, .13);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, .14);
+            --blue: #0ea5e9;
+            --spotlight: rgba(79, 70, 229, .08);
+            --card-shadow: 0 18px 34px -10px rgba(79, 70, 229, .16), inset 0 -6px 12px rgba(79, 70, 229, .08), inset 0 5px 10px rgba(255, 255, 255, .95);
+            --glass-shadow: 0 24px 44px -10px rgba(79, 70, 229, .24), inset 0 -6px 12px rgba(79, 70, 229, .09), inset 0 6px 12px rgba(255, 255, 255, .95);
+            --ring-track: rgba(79, 70, 229, .10);
             color-scheme: light;
         }
 
@@ -513,6 +600,12 @@
             border: 1px solid var(--border-strong);
             padding: 7px 10px;
             border-radius: 10px
+        }
+
+        select.period option,
+        select.field option {
+            background: var(--surface-solid);
+            color: var(--ink);
         }
 
         /* Spotlight AI-Style Natural Language Omnibar */
@@ -1135,10 +1228,10 @@
 
         .tx {
             display: grid;
-            grid-template-columns: 20px 38px minmax(0, 1fr) auto auto;
-            gap: 11px;
+            grid-template-columns: 20px 40px minmax(0, 1fr) auto auto;
+            gap: 12px;
             align-items: center;
-            padding: 11px 13px;
+            padding: 12px 14px;
             cursor: pointer
         }
 
@@ -1202,9 +1295,9 @@
         }
 
         .tx-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: grid;
             place-items: center;
             background: var(--bg-elev);
@@ -2119,6 +2212,203 @@
             }
         }
 
+        /* ---------- UI Pattern Overrides: Crisp Figma Light / Glassmorphism / Neumorphism / Claymorphism ---------- */
+
+        /* 1. Crisp Figma Light (clean neobank hairlines + royal blue CTA) */
+        html[data-theme="light"] .aura::before {
+            opacity: .16;
+            background: radial-gradient(circle, rgba(37, 99, 235, .18), transparent 72%);
+        }
+        html[data-theme="light"] .aura::after {
+            opacity: .12;
+        }
+        html[data-theme="light"] .primary,
+        html[data-theme="light"] .dock-btn.dock-add {
+            background: var(--accent);
+            box-shadow: 0 6px 18px -5px rgba(29, 78, 216, .42);
+        }
+        html[data-theme="light"] .tx-wrap {
+            background: #ffffff;
+            border-color: #e2e8f0;
+        }
+        html[data-theme="light"] .tx-wrap:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+        html[data-theme="light"] .tx-icon {
+            background: #eff6ff;
+            border-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        html[data-theme="light"] .tx-icon.is-income {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #059669;
+        }
+        html[data-theme="light"] .tx-icon.is-expense {
+            background: #eff6ff;
+            border-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        html[data-theme="light"] .tx-icon.is-transfer {
+            background: #eef2ff;
+            border-color: #c7d2fe;
+            color: #4338ca;
+        }
+        html[data-theme="light"] .acct-bar {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* 2. Frosted Glassmorphism (vibrant gradient mesh + luminous frosted panels) */
+        html[data-theme="glass"] body {
+            background:
+                radial-gradient(900px circle at 12% 8%, rgba(56, 189, 248, .28), transparent 55%),
+                radial-gradient(780px circle at 88% 18%, rgba(168, 85, 247, .28), transparent 58%),
+                radial-gradient(840px circle at 60% 95%, rgba(52, 211, 153, .20), transparent 60%),
+                #0b1026;
+            background-attachment: fixed;
+        }
+        html[data-theme="glass"] .aura::before {
+            opacity: .72;
+            background: radial-gradient(circle, rgba(56, 189, 248, .42), transparent 68%);
+        }
+        html[data-theme="glass"] .aura::after {
+            opacity: .65;
+            background: radial-gradient(circle, rgba(168, 85, 247, .36), transparent 68%);
+        }
+        html[data-theme="glass"] .bento,
+        html[data-theme="glass"] .top,
+        html[data-theme="glass"] .omnibar-wrap,
+        html[data-theme="glass"] .auth-card,
+        html[data-theme="glass"] .month-nav,
+        html[data-theme="glass"] .mobile-dock {
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            background: linear-gradient(155deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05));
+            border-color: rgba(255, 255, 255, .24);
+        }
+        html[data-theme="glass"] .acct-bar {
+            background: linear-gradient(140deg, rgba(56, 189, 248, .18), rgba(129, 140, 248, .14), rgba(255, 255, 255, .06));
+            border-color: rgba(255, 255, 255, .30);
+        }
+        html[data-theme="glass"] .tx-wrap,
+        html[data-theme="glass"] .field,
+        html[data-theme="glass"] .btn:not(.primary) {
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-color: rgba(255, 255, 255, .20);
+        }
+        html[data-theme="glass"] .tx-wrap:hover,
+        html[data-theme="glass"] .btn:not(.primary):hover {
+            background: rgba(255, 255, 255, .16);
+            border-color: rgba(255, 255, 255, .36);
+        }
+
+        /* 3. Soft Neumorphism (borderless dual-shadow extruded cards + inset wells) */
+        html[data-theme="neumorph"] .aura {
+            display: none;
+        }
+        html[data-theme="neumorph"] .bento,
+        html[data-theme="neumorph"] .top,
+        html[data-theme="neumorph"] .auth-card,
+        html[data-theme="neumorph"] .modalbox,
+        html[data-theme="neumorph"] .mobile-dock,
+        html[data-theme="neumorph"] .month-nav {
+            background: #e6ebf2;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border: 1px solid rgba(255, 255, 255, .45);
+            box-shadow: 9px 9px 18px #c5ccd6, -9px -9px 18px #ffffff;
+        }
+        html[data-theme="neumorph"] .bento::after {
+            display: none;
+        }
+        html[data-theme="neumorph"] .acct-bar {
+            background: linear-gradient(145deg, #ecf1f7, #dde4ee);
+            border: 1px solid rgba(255, 255, 255, .55);
+            box-shadow: 10px 10px 22px #c2c9d4, -10px -10px 22px #ffffff;
+        }
+        html[data-theme="neumorph"] .btn:not(.primary),
+        html[data-theme="neumorph"] .acct-pill,
+        html[data-theme="neumorph"] .tx-wrap,
+        html[data-theme="neumorph"] .env-card,
+        html[data-theme="neumorph"] .seg-tabs button.active {
+            background: #e6ebf2;
+            border-color: transparent;
+            box-shadow: 4px 4px 9px #c5ccd6, -4px -4px 9px #ffffff;
+        }
+        html[data-theme="neumorph"] .btn:not(.primary):active,
+        html[data-theme="neumorph"] .dock-btn.active {
+            box-shadow: inset 3px 3px 7px #c5ccd6, inset -3px -3px 7px #ffffff;
+        }
+        html[data-theme="neumorph"] .field,
+        html[data-theme="neumorph"] select.period,
+        html[data-theme="neumorph"] .omnibar-wrap,
+        html[data-theme="neumorph"] .seg-tabs,
+        html[data-theme="neumorph"] .type-tabs,
+        html[data-theme="neumorph"] .auth-tabs,
+        html[data-theme="neumorph"] .track,
+        html[data-theme="neumorph"] .tx-icon {
+            background: #e6ebf2;
+            border-color: transparent;
+            box-shadow: inset 4px 4px 8px #c5ccd6, inset -4px -4px 8px #ffffff;
+        }
+        html[data-theme="neumorph"] .primary,
+        html[data-theme="neumorph"] .dock-btn.dock-add {
+            box-shadow: 5px 5px 12px rgba(37, 99, 235, .36), -4px -4px 10px #ffffff;
+        }
+
+        /* 4. Claymorphism (bubbly 3D inflated pastel cards with inner highlight + outer cushion) */
+        html[data-theme="clay"] body {
+            background: linear-gradient(160deg, #eef2ff 0%, #f5f3ff 55%, #ecfdf5 100%);
+        }
+        html[data-theme="clay"] .aura::before {
+            opacity: .28;
+            background: radial-gradient(circle, rgba(99, 102, 241, .28), transparent 70%);
+        }
+        html[data-theme="clay"] .aura::after {
+            opacity: .24;
+            background: radial-gradient(circle, rgba(16, 185, 129, .24), transparent 70%);
+        }
+        html[data-theme="clay"] .bento,
+        html[data-theme="clay"] .top,
+        html[data-theme="clay"] .auth-card,
+        html[data-theme="clay"] .modalbox,
+        html[data-theme="clay"] .mobile-dock {
+            border-radius: 24px;
+            background: #ffffff;
+            border: 0;
+            box-shadow: var(--card-shadow);
+        }
+        html[data-theme="clay"] .acct-bar {
+            background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+            border: 0;
+            box-shadow: var(--glass-shadow);
+        }
+        html[data-theme="clay"] .tx-wrap,
+        html[data-theme="clay"] .omnibar-wrap,
+        html[data-theme="clay"] .btn:not(.primary),
+        html[data-theme="clay"] .acct-pill,
+        html[data-theme="clay"] .field {
+            border-radius: 16px;
+            border-color: transparent;
+            background: #f6f8ff;
+            box-shadow: 0 8px 18px -8px rgba(79, 70, 229, .18), inset 0 -3px 6px rgba(79, 70, 229, .08), inset 0 3px 6px rgba(255, 255, 255, .95);
+        }
+        html[data-theme="clay"] .tx-icon {
+            border-radius: 14px;
+            border: 0;
+            box-shadow: 0 6px 14px -6px rgba(79, 70, 229, .24), inset 0 -3px 6px rgba(79, 70, 229, .12), inset 0 3px 6px rgba(255, 255, 255, .9);
+        }
+        html[data-theme="clay"] .primary,
+        html[data-theme="clay"] .dock-btn.dock-add {
+            border-radius: 15px;
+            box-shadow: 0 12px 24px -6px rgba(79, 70, 229, .45), inset 0 -4px 8px rgba(0, 0, 0, .18), inset 0 4px 8px rgba(255, 255, 255, .35);
+        }
+
         @media(max-width:1140px) {
             .layout {
                 grid-template-columns: 1fr
@@ -2531,7 +2821,14 @@
                         <p style="margin:3px 0 0;color:var(--muted);font-size:11.5px">Personal &amp; Multi-Profile Money Ledger</p>
                     </div>
                 </div>
-                <button type="button" class="btn sm" id="authThemeBtn" title="Toggle theme">☀</button>
+                <select class="period" id="authThemeSelect" aria-label="UI Style &amp; Theme Pattern" title="Switch UI theme &amp; pattern" style="max-width:136px">
+                    <option value="light">☀ Crisp Light</option>
+                    <option value="dark">🌙 Midnight</option>
+                    <option value="glass">🫧 Glass</option>
+                    <option value="neumorph">🔘 Neumorph</option>
+                    <option value="clay">🧊 Clay</option>
+                </select>
+                <button type="button" class="btn sm hide" id="authThemeBtn" title="Switch UI Style" aria-hidden="true">☀ Crisp</button>
             </div>
 
             <div class="auth-tabs" role="tablist">
@@ -2635,7 +2932,14 @@
                     <option value="AUD">A$ AUD</option>
                 </select>
                 <button class="btn sm desktop-only" id="fxBtn" title="Configure FX conversion rates">⇄ FX</button>
-                <button class="btn desktop-only" id="themeBtn" title="Toggle Midnight / Daylight theme">☀ Daylight</button>
+                <select class="period" id="themeSelect" aria-label="UI Theme Style" title="Switch UI theme &amp; pattern">
+                    <option value="light">☀ Crisp Light</option>
+                    <option value="dark">🌙 Midnight</option>
+                    <option value="glass">🫧 Glass</option>
+                    <option value="neumorph">🔘 Neumorph</option>
+                    <option value="clay">🧊 Clay</option>
+                </select>
+                <button class="btn hide" id="themeBtn" title="Cycle UI theme" aria-hidden="true">☀ Crisp Light</button>
                 <button class="btn" id="privacyBtn" title="Toggle Privacy Shield (P)">👁 <span class="desktop-only">Privacy</span></button>
                 <button class="btn desktop-only" id="cmdBtn" title="Command palette (Ctrl+K)">⌘ Command <span
                         class="kbd">⌘K</span></button>
@@ -3270,8 +3574,18 @@
                     <option value="AUD">A$ AUD</option>
                 </select>
             </div>
+            <div class="group">
+                <label for="mobThemeSelect">UI Style &amp; Theme Pattern</label>
+                <select class="field" id="mobThemeSelect">
+                    <option value="light">☀ Crisp Light (Figma)</option>
+                    <option value="dark">🌙 Midnight Dark</option>
+                    <option value="glass">🫧 Glassmorphism</option>
+                    <option value="neumorph">🔘 Neumorphism</option>
+                    <option value="clay">🧊 Claymorphism</option>
+                </select>
+            </div>
             <div class="mobile-menu-grid">
-                <button type="button" class="btn" id="mobThemeBtn">☀ Theme</button>
+                <button type="button" class="btn" id="mobThemeBtn">🎨 Cycle Style</button>
                 <button type="button" class="btn" id="mobPrivacyBtn">👁 Privacy</button>
                 <button type="button" class="btn" id="mobFxBtn">⇄ FX Rates</button>
                 <button type="button" class="btn" id="mobBudgetBtn">🎯 Budgets</button>
@@ -3705,7 +4019,7 @@
                 accounts: JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS)),
                 customCats: { expense: [], income: [] },
                 rules: [],
-                theme: localStorage.getItem(THEME_GLOBAL_KEY) || 'dark',
+                theme: localStorage.getItem(THEME_GLOBAL_KEY) || 'light',
                 privacy: false,
                 scope: 'month',
                 flowMode: 'flow',
@@ -3930,7 +4244,7 @@
             try {
                 const saved = JSON.parse(localStorage.getItem(userSettingsKey(currentUser.id)) || '{}');
                 settings = { ...getDefaultSettings(), ...saved };
-                if (!saved.theme) settings.theme = localStorage.getItem(THEME_GLOBAL_KEY) || 'dark';
+                if (!saved.theme) settings.theme = localStorage.getItem(THEME_GLOBAL_KEY) || 'light';
                 if (!settings.envelopes || typeof settings.envelopes !== 'object') settings.envelopes = {};
                 if (!Array.isArray(settings.accounts) || !settings.accounts.length) {
                     settings.accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
@@ -3983,18 +4297,37 @@
         function categoryBucket(cat) {
             return getCategories('expense').find(x => x[0] === cat)?.[2] || 'wants';
         }
+        const THEME_LIST = ['light', 'dark', 'glass', 'neumorph', 'clay'];
+        const THEME_META = {
+            light:    { label: '☀ Crisp',     meta: '#f8fafc' },
+            dark:     { label: '🌙 Midnight',  meta: '#07090e' },
+            glass:    { label: '🫧 Glass',     meta: '#0b1026' },
+            neumorph: { label: '🔘 Neumorph',  meta: '#e6ebf2' },
+            clay:     { label: '🧊 Clay',      meta: '#edf0fb' }
+        };
         function applyTheme() {
-            const isDark = settings.theme !== 'light';
-            localStorage.setItem(THEME_GLOBAL_KEY, isDark ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-            if ($('metaThemeColor')) $('metaThemeColor').setAttribute('content', isDark ? '#07090e' : '#f4f6fb');
-            $('themeBtn').textContent = isDark ? '☀ Daylight' : '🌙 Midnight';
-            if ($('mobThemeBtn')) $('mobThemeBtn').textContent = isDark ? '☀ Daylight' : '🌙 Midnight';
-            if ($('authThemeBtn')) $('authThemeBtn').textContent = isDark ? '☀' : '🌙';
+            const theme = THEME_LIST.includes(settings.theme) ? settings.theme : 'light';
+            settings.theme = theme;
+            const info = THEME_META[theme];
+            localStorage.setItem(THEME_GLOBAL_KEY, theme);
+            document.documentElement.setAttribute('data-theme', theme);
+            if ($('metaThemeColor')) $('metaThemeColor').setAttribute('content', info.meta);
+            if ($('themeBtn')) $('themeBtn').textContent = info.label;
+            if ($('themeSelect')) $('themeSelect').value = theme;
+            if ($('authThemeSelect')) $('authThemeSelect').value = theme;
+            if ($('mobThemeSelect')) $('mobThemeSelect').value = theme;
+            if ($('mobThemeBtn')) $('mobThemeBtn').textContent = `${info.label} (Next)`;
+            if ($('authThemeBtn')) $('authThemeBtn').textContent = info.label;
             document.documentElement.setAttribute('data-privacy', settings.privacy ? '1' : '0');
             $('privacyBtn').classList.toggle('active-pill', Boolean(settings.privacy));
             $('privacyBtn').innerHTML = settings.privacy ? '🙈 <span class="desktop-only">Hidden</span>' : '👁 <span class="desktop-only">Privacy</span>';
             if ($('mobPrivacyBtn')) $('mobPrivacyBtn').textContent = settings.privacy ? '🙈 Privacy: Hidden' : '👁 Privacy: Off';
+        }
+        function cycleTheme() {
+            const idx = THEME_LIST.indexOf(settings.theme);
+            settings.theme = THEME_LIST[(idx + 1) % THEME_LIST.length];
+            applyTheme();
+            if (currentUser) persist();
         }
 
         /* Smooth SVG Bezier Path Builder */
@@ -5677,7 +6010,12 @@
         /* ---------- Command Palette ---------- */
         const COMMANDS = [
             { name: 'Load 4-month demo ledger', key: 'Demo', run: loadDemoData },
-            { name: 'Toggle Midnight / Daylight theme', key: 'Theme', run: () => $('themeBtn').click() },
+            { name: 'Cycle UI Theme Pattern', key: 'Theme', run: cycleTheme },
+            { name: 'Theme: Crisp Light (Figma)', key: 'Light', run: () => { settings.theme = 'light'; applyTheme(); persist(); } },
+            { name: 'Theme: Midnight Dark', key: 'Dark', run: () => { settings.theme = 'dark'; applyTheme(); persist(); } },
+            { name: 'Theme: Glassmorphism', key: 'Glass', run: () => { settings.theme = 'glass'; applyTheme(); persist(); } },
+            { name: 'Theme: Neumorphism', key: 'Neumorph', run: () => { settings.theme = 'neumorph'; applyTheme(); persist(); } },
+            { name: 'Theme: Claymorphism', key: 'Clay', run: () => { settings.theme = 'clay'; applyTheme(); persist(); } },
             { name: 'Toggle Privacy Shield (Blur amounts)', key: 'P', run: () => $('privacyBtn').click() },
             { name: 'Configure monthly budget & envelopes', key: 'Budget', run: openBudgetModal },
             { name: 'Manage accounts & opening balances', key: 'Accts', run: openAccountsModal },
@@ -6024,7 +6362,8 @@
         });
 
         $('currency').onchange = () => { settings.currency = $('currency').value; persist(); render(); };
-        $('themeBtn').onclick = () => { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; applyTheme(); persist(); };
+        $('themeBtn').onclick = cycleTheme;
+        if ($('themeSelect')) $('themeSelect').onchange = () => { settings.theme = $('themeSelect').value; applyTheme(); persist(); };
         $('privacyBtn').onclick = () => { settings.privacy = !settings.privacy; applyTheme(); persist(); };
         $('printBtn').onclick = () => window.print();
         $('cmdBtn').onclick = openCmdPalette;
@@ -6444,12 +6783,14 @@
             };
         });
 
-        $('authThemeBtn').onclick = () => {
-            const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-            settings.theme = cur === 'dark' ? 'light' : 'dark';
-            applyTheme();
-            if (currentUser) persist();
-        };
+        $('authThemeBtn').onclick = cycleTheme;
+        if ($('authThemeSelect')) {
+            $('authThemeSelect').onchange = () => {
+                settings.theme = $('authThemeSelect').value;
+                applyTheme();
+                if (currentUser) persist();
+            };
+        }
 
         $('regName').addEventListener('input', () => {
             if (!$('regUser').dataset.touched) {
@@ -6766,6 +7107,7 @@
         /* Mobile Menu & Bottom Dock Wiring */
         $('mobileMenuBtn').onclick = () => {
             if ($('mobileCurrency')) $('mobileCurrency').value = settings.currency;
+            if ($('mobThemeSelect')) $('mobThemeSelect').value = THEME_LIST.includes(settings.theme) ? settings.theme : 'light';
             $('mobileMenuModal').classList.add('open');
         };
         $('closeMobileMenuBtn').onclick = () => $('mobileMenuModal').classList.remove('open');
@@ -6774,6 +7116,13 @@
             $('currency').value = settings.currency;
             persist(); render();
         };
+        if ($('mobThemeSelect')) {
+            $('mobThemeSelect').onchange = () => {
+                settings.theme = $('mobThemeSelect').value;
+                applyTheme();
+                persist();
+            };
+        }
         const mobCloseThen = fn => () => { $('mobileMenuModal').classList.remove('open'); fn(); };
         $('mobThemeBtn').onclick = mobCloseThen(() => $('themeBtn').click());
         $('mobPrivacyBtn').onclick = mobCloseThen(() => $('privacyBtn').click());
